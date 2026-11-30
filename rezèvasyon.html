@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezèvasyon - Marabou's Garden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="logo-marabou.jpg" alt="Logo">
+        <nav>
+            <a href="/">Akèy</a>
+            <a href="/menu">Menu</a>
+            <a href="/ambians">Ambians</a>
+            <a href="/rezèvasyon" class="active">Rezèvasyon</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <h1 class="page-title">Fè yon Rezèvasyon</h1>
+        
+        <div class="form-container">
+            <form id="formRezèvasyon">
+                <div class="form-group">
+                    <label for="non">Non w:</label>
+                    <input type="text" id="non" required placeholder="Mete non w">
+                </div>
+                <div class="form-group">
+                    <label for="telefon">Telefòn:</label>
+                    <input type="text" id="telefon" required placeholder="Mete nimewo w">
+                </div>
+                <div class="form-group">
+                    <label for="dat">Dat ak Lè:</label>
+                    <input type="datetime-local" id="dat" required>
+                </div>
+                <div class="form-group">
+                    <label for="moun">Kantite moun:</label>
+                    <input type="number" id="moun" min="1" max="20" required placeholder="Konbyen moun?">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Voye Rezèvasyon</button>
+            </form>
+            <p id="mesajRepons" style="margin-top: 20px; text-align: center; color: #4ade80; font-weight: bold; font-size: 1.1rem;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+    </footer>
+
+    <script>
+        document.getElementById('formRezèvasyon').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerText = "Ap voye...";
+            
+            const done = {
+                non: document.getElementById('non').value,
+                telefon: document.getElementById('telefon').value,
+                dat: document.getElementById('dat').value,
+                moun: document.getElementById('moun').value
+            };
+
+            try {
+                const repons = await fetch('/api/rezèvasyon', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(done)
+                });
+                
+                const rezilta = await repons.json();
+                document.getElementById('mesajRepons').innerText = rezilta.mesaj;
+                document.getElementById('mesajRepons').style.color = rezilta.siksè ? "#4ade80" : "#ef4444";
+                if(rezilta.siksè) this.reset();
+            } catch (erè) {
+                document.getElementById('mesajRepons').innerText = "Gen yon erè ki pase. Tanpri eseye ankò.";
+                document.getElementById('mesajRepons').style.color = "#ef4444";
+            } finally {
+                btn.innerText = "Voye Rezèvasyon";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Marabou's Garden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="logo-marabou.jpg" alt="Logo">
+        <nav>
+            <a href="/">Akèy</a>
+            <a href="/menu" class="active">Menu</a>
+            <a href="/ambians">Ambians</a>
+            <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <h1 class="page-title">Meni Nou Yo</h1>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="produits-1.jpg" alt="Marabou Burger">
+                <div class="menu-item-info">
+                    <h3>Marabou Burger</h3>
+                    <p>Yon burger fonse, ak fwomaj fonn ak sòs sekrè lakay nou.</p>
+                    <div class="price">1500 HTG</div>
+                    <button class="btn" onclick="addToCart('Marabou Burger', 1500)">Ajoute nan Panye</button>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="produits-2.jpg" alt="Garden Special">
+                <div class="menu-item-info">
+                    <h3>Garden Special</h3>
+                    <p>Vini dekouvri gou inik sa a ak frit alawonnfrit.</p>
+                    <div class="price">1200 HTG</div>
+                    <button class="btn" onclick="addToCart('Garden Special', 1200)">Ajoute nan Panye</button>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="produit-3.jpg" alt="Kombò Grill">
+                <div class="menu-item-info">
+                    <h3>Kombò Grill</h3>
+                    <p>Burger, frit, ak yon bwason fre pou konplete repa w.</p>
+                    <div class="price">1800 HTG</div>
+                    <button class="btn" onclick="addToCart('Kombò Grill', 1800)">Ajoute nan Panye</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+    </footer>
+
+    <script>
+        // Fonksyon pou jere panye a ak LocalStorage
+        function getCart() {
+            return JSON.parse(localStorage.getItem('marabouCart')) || [];
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').innerText = count;
+        }
+
+        function addToCart(name, price) {
+            let cart = getCart();
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            localStorage.setItem('marabouCart', JSON.stringify(cart));
+            updateCartCount();
+            alert(name + ' ajoute nan panye w.');
+        }
+
+        // Mete kontè a ajou lè paj la chaje
+        updateCartCount();
+    </script>
+</body>
+</html>

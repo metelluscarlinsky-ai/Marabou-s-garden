@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kòmand - Marabou's Garden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="logo-marabou.jpg" alt="Logo">
+        <nav>
+            <a href="/">Akèy</a>
+            <a href="/menu">Menu</a>
+            <a href="/ambians">Ambians</a>
+            <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <h1 class="page-title">Finalize Kòmand</h1>
+        
+        <div class="cart-container">
+            <h2 style="color: var(--accent-color); margin-bottom: 20px;">Sa w chwazi yo</h2>
+            <div id="cartItemsList"></div>
+            <div class="cart-total" id="cartTotal">Total: 0 HTG</div>
+            
+            <hr style="border-color: #333; margin: 30px 0;">
+
+            <h2 style="color: var(--accent-color); margin-bottom: 20px;">Enfòmasyon Livrezon</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="non">Non w:</label>
+                    <input type="text" id="non" required placeholder="Mete non w">
+                </div>
+                <div class="form-group">
+                    <label for="telefon">Telefòn:</label>
+                    <input type="text" id="telefon" required placeholder="Mete nimewo w">
+                </div>
+                <div class="form-group">
+                    <label for="adres">Adrès Livrezon:</label>
+                    <textarea id="adres" rows="3" required placeholder="Mete adrès kote w vle manje a rive"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">Konfime Kòmand lan</button>
+            </form>
+            <p id="orderMessage" style="margin-top: 20px; text-align: center; font-weight: bold; font-size: 1.1rem;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+    </footer>
+
+    <script>
+        function getCart() {
+            return JSON.parse(localStorage.getItem('marabouCart')) || [];
+        }
+
+        function updateCartUI() {
+            const cart = getCart();
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotal');
+            const countEl = document.getElementById('cartCount');
+            
+            list.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                list.innerHTML = '<p>Panye w vid. Ale nan meni an pou w chwazi manje.</p>';
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                count += item.quantity;
+                
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.price} HTG x ${item.quantity}</p>
+                    </div>
+                    <div class="cart-controls">
+                        <button onclick="changeQuantity(${index}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQuantity(${index}, 1)">+</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+
+            totalEl.innerText = 'Total: ' + total + ' HTG';
+            countEl.innerText = count;
+        }
+
+        function changeQuantity(index, change) {
+            let cart = getCart();
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            localStorage.setItem('marabouCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert("Panye w vid. Ou pa ka kòmande.");
+                return;
+            }
+
+            const btn = this.querySelector('button');
+            btn.innerText = "Ap trete...";
+            btn.disabled = true;
+
+            const orderData = {
+                customer: {
+                    non: document.getElementById('non').value,
+                    telefon: document.getElementById('telefon').value,
+                    adres: document.getElementById('adres').value
+                },
+                items: cart
+            };
+
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+
+                const result = await response.json();
+                const msgEl = document.getElementById('orderMessage');
+                
+                if (result.success) {
+                    msgEl.style.color = "var(--success-color)";
+                    msgEl.innerText = result.message;
+                    localStorage.removeItem('marabouCart'); // Vide panye a
+                    updateCartUI();
+                    this.reset();
+                } else {
+                    msgEl.style.color = "#ef4444";
+                    msgEl.innerText = result.message;
+                }
+            } catch (error) {
+                document.getElementById('orderMessage').style.color = "#ef4444";
+                document.getElementById('orderMessage').innerText = "Erè rezo. Tanpri eseye ankò.";
+            } finally {
+                btn.innerText = "Konfime Kòmand lan";
+                btn.disabled = false;
+            }
+        });
+
+        updateCartUI();
+    </script>
+</body>
+</html>
