@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="top-bar">
+        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
+    </div>
+
     <header>
         <img src="logo-marabou.jpg" alt="Logo">
         <nav>
@@ -16,6 +20,9 @@
             <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
         </nav>
     </header>
+
+    <!-- Bwat Toast la kache la a -->
+    <div id="toast" class="toast-notification">Ajoute nan panye w.</div>
 
     <div class="page-container">
         <h1 class="page-title">Meni Nou Yo</h1>
@@ -56,15 +63,25 @@
     </footer>
 
     <script>
-        // Fonksyon pou jere panye a ak LocalStorage
-        function getCart() {
-            return JSON.parse(localStorage.getItem('marabouCart')) || [];
-        }
-
+        function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
+        
         function updateCartCount() {
             const cart = getCart();
             const count = cart.reduce((total, item) => total + item.quantity, 0);
             document.getElementById('cartCount').innerText = count;
+        }
+
+        // Fonksyon pou montre bèl ti bwat mesaj la
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show'); // Fè l parèt
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show'); // Kache l apre 3 segond
+            }, 3000);
         }
 
         function addToCart(name, price) {
@@ -79,10 +96,11 @@
             
             localStorage.setItem('marabouCart', JSON.stringify(cart));
             updateCartCount();
-            alert(name + ' ajoute nan panye w.');
+            
+            // Nou ranplase alert la ak showToast
+            showToast(name + ' ajoute nan panye w.');
         }
 
-        // Mete kontè a ajou lè paj la chaje
         updateCartCount();
     </script>
 </body>

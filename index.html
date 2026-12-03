@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Blue Strap -->
     <div class="top-bar">
         LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
     </div>
@@ -22,7 +21,7 @@
         </nav>
     </header>
 
-    <!-- Slider Show ak Plizyè Bouton -->
+    <!-- Slider Show -->
     <div class="slider-container">
         <div class="slide active" style="background-image: url('produits-1.jpg');">
             <div class="slide-overlay">
@@ -87,11 +86,43 @@
         </div>
     </div>
 
+    <!-- Seksyon Eksperyans Kliyan (Testimonials) -->
+    <section class="testimonials-section">
+        <h2 class="page-title" style="margin-bottom: 40px;">Sa Kliyan Nou Yo Di</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Pi bon burger mwen te manje nan anpil tan! Vyann nan te byen kuit epi sòs la te gou. M ap tounen simenn pwochèn nan san dout."</p>
+                <div class="client-name">- Jean-Marc D.</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Ambians lan trè bèl epi mizik lan byen chwazi. Mwen te pase yon bèl moman ak fanmi mwen. Sèvis la rapid anpil."</p>
+                <div class="client-name">- Sarah L.</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★☆</div>
+                <p>"Manje a te bon anpil epi livrezon an te rive byen vit. Mwen ta renmen yon ti kras plis pòsyon frit, men se te yon bèl eksperyans."</p>
+                <div class="client-name">- Kervens P.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seksyon Mini Vlog -->
+    <section class="vlog-section">
+        <h2 class="page-title" style="margin-bottom: 20px;">Dekouvri Marabou's Garden an Videyo</h2>
+        <p style="color: #bbb; max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem;">Gade yon ti moso nan sa k ap pase lakay nou chak jou. Bon manje, bon moun, bon vibe.</p>
+        
+        <div class="video-wrapper">
+            <!-- Ranplase lyen YouTube sa a ak lyen vlog ou a lè w genyen l -->
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=1" title="Marabou's Garden Vlog" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+
     <footer>
         <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
     </footer>
 
-    <!-- Script pou Slider la -->
     <script>
         function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
         function updateCartCount() {
@@ -104,7 +135,6 @@
 
         const slides = document.querySelectorAll('.slide');
         let currentSlide = 0;
-
         function nextSlide() {
             slides[currentSlide].classList.remove('active');
             currentSlide = (currentSlide + 1) % slides.length;
