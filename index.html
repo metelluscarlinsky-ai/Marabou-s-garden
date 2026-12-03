@@ -9,7 +9,7 @@
 <body>
     <!-- Blue Strap -->
     <div class="top-bar">
-        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) XXXX-XXXX
+        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
     </div>
 
     <header>
@@ -22,35 +22,60 @@
         </nav>
     </header>
 
-    <!-- Slider Show -->
+    <!-- Slider Show ak Plizyè Bouton -->
     <div class="slider-container">
         <div class="slide active" style="background-image: url('produits-1.jpg');">
             <div class="slide-overlay">
                 <h1>Marabou's Garden</h1>
                 <p>Byenveni nan yon mond gou ak bon moman. Vinn goute pi bon burger nan vil la!</p>
-                <a href="/menu" class="btn">Kòmande Kounye a</a>
+                <div class="btn-group">
+                    <a href="/menu" class="btn">Kòmande Kounye a</a>
+                    <a href="/ambians" class="btn btn-outline">Dekouvri Ambians lan</a>
+                </div>
             </div>
         </div>
         <div class="slide" style="background-image: url('image.jpg');">
             <div class="slide-overlay">
                 <h1>Bon Vibe, Bon Manje</h1>
                 <p>Yon eksperyans inik ap tann ou. Pase yon bon moman ak zanmi w ak fanmi w.</p>
-                <a href="/ambians" class="btn">Dekouvri Ambians lan</a>
+                <div class="btn-group">
+                    <a href="/menu" class="btn">Gade Menu a</a>
+                </div>
             </div>
         </div>
         <div class="slide" style="background-image: url('produits-2.jpg');">
             <div class="slide-overlay">
                 <h1>Gou Inik</h1>
                 <p>Chak pla prepare ak lanmou ak engredyan fre. Kite gou a pale pou li menm.</p>
-                <a href="/menu" class="btn">Gade Menu a</a>
+                <div class="btn-group">
+                    <a href="/menu" class="btn">Kòmande Kounye a</a>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Bann Pwodwi k ap Defile (Animation) -->
+    <!-- Seksyon Poukisa Chwazi Nou -->
+    <section class="features-section">
+        <h2 class="page-title" style="margin-bottom: 30px; font-size: 2.5rem;">Poukisa Chwazi Nou</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Engredyan Fre</h3>
+                <p>Nou itilize sèlman vyann ak legim ki fre chak jou pou n ka ba w pi bon gou nan peyi a.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Livrezon Rapid</h3>
+                <p>Manje w ap rive cho, fre, epi nan tan rekò sou tout zòn nan vil la.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Bon Pri</h3>
+                <p>Nou ofri bon jan manje ak yon pri ki jis, pou tout moun ka jwi sa nou genyen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bann Pwodwi k ap Defile -->
     <div class="marquee-section">
         <div class="marquee-content">
-            <!-- Nou double imaj yo pou efè a pa gen twou -->
             <img src="produits-1.jpg" alt="Burger">
             <img src="produits-2.jpg" alt="Burger">
             <img src="produit-3.jpg" alt="Burger">
@@ -68,7 +93,6 @@
 
     <!-- Script pou Slider la -->
     <script>
-        // Jere kontè panye a
         function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
         function updateCartCount() {
             const cart = getCart();
@@ -78,7 +102,6 @@
         }
         updateCartCount();
 
-        // Jere Slider la
         const slides = document.querySelectorAll('.slide');
         let currentSlide = 0;
 
@@ -87,8 +110,6 @@
             currentSlide = (currentSlide + 1) % slides.length;
             slides[currentSlide].classList.add('active');
         }
-
-        // Chanje slide chak 5 segond
         setInterval(nextSlide, 5000);
     </script>
 </body>

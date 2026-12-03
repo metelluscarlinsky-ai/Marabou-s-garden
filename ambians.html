@@ -7,13 +7,17 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="top-bar">
+        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
+    </div>
+
     <header>
         <img src="logo-marabou.jpg" alt="Logo">
         <nav>
             <a href="/">Akèy</a>
             <a href="/menu">Menu</a>
             <a href="/ambians" class="active">Ambians</a>
-            <a href="/rezèvasyon">Rezèvasyon</a>
+            <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
         </nav>
     </header>
 
@@ -28,6 +32,7 @@
                 <p>Koulè cho yo, mizik lan, ak bon manje a ap fè w santi w byen. Se plas ideyal la pou w dekonekte apre yon long jounen travay.</p>
             </div>
             <div class="ambiance-img">
+                <!-- Imaj la ap byen kadre kounye a gras ak CSS la -->
                 <img src="image.jpg" alt="Kliyan k ap manje">
             </div>
         </div>
@@ -36,5 +41,16 @@
     <footer>
         <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
     </footer>
+
+    <script>
+        function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            const el = document.getElementById('cartCount');
+            if(el) el.innerText = count;
+        }
+        updateCartCount();
+    </script>
 </body>
 </html>
