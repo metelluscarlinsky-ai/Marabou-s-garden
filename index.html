@@ -7,24 +7,89 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Blue Strap -->
+    <div class="top-bar">
+        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) XXXX-XXXX
+    </div>
+
     <header>
         <img src="logo-marabou.jpg" alt="Logo">
         <nav>
             <a href="/" class="active">Akèy</a>
             <a href="/menu">Menu</a>
             <a href="/ambians">Ambians</a>
-            <a href="/rezèvasyon">Rezèvasyon</a>
+            <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
         </nav>
     </header>
 
-    <section class="hero">
-        <h1>Marabou's Garden</h1>
-        <p>Byenveni nan yon mond gou ak bon moman. Vinn goute pi bon burger nan vil la!</p>
-        <a href="/menu" class="btn">Gade Menu a</a>
-    </section>
+    <!-- Slider Show -->
+    <div class="slider-container">
+        <div class="slide active" style="background-image: url('produits-1.jpg');">
+            <div class="slide-overlay">
+                <h1>Marabou's Garden</h1>
+                <p>Byenveni nan yon mond gou ak bon moman. Vinn goute pi bon burger nan vil la!</p>
+                <a href="/menu" class="btn">Kòmande Kounye a</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('image.jpg');">
+            <div class="slide-overlay">
+                <h1>Bon Vibe, Bon Manje</h1>
+                <p>Yon eksperyans inik ap tann ou. Pase yon bon moman ak zanmi w ak fanmi w.</p>
+                <a href="/ambians" class="btn">Dekouvri Ambians lan</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('produits-2.jpg');">
+            <div class="slide-overlay">
+                <h1>Gou Inik</h1>
+                <p>Chak pla prepare ak lanmou ak engredyan fre. Kite gou a pale pou li menm.</p>
+                <a href="/menu" class="btn">Gade Menu a</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bann Pwodwi k ap Defile (Animation) -->
+    <div class="marquee-section">
+        <div class="marquee-content">
+            <!-- Nou double imaj yo pou efè a pa gen twou -->
+            <img src="produits-1.jpg" alt="Burger">
+            <img src="produits-2.jpg" alt="Burger">
+            <img src="produit-3.jpg" alt="Burger">
+            <img src="image.jpg" alt="Ambians">
+            <img src="produits-1.jpg" alt="Burger">
+            <img src="produits-2.jpg" alt="Burger">
+            <img src="produit-3.jpg" alt="Burger">
+            <img src="image.jpg" alt="Ambians">
+        </div>
+    </div>
 
     <footer>
         <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
     </footer>
+
+    <!-- Script pou Slider la -->
+    <script>
+        // Jere kontè panye a
+        function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            const el = document.getElementById('cartCount');
+            if(el) el.innerText = count;
+        }
+        updateCartCount();
+
+        // Jere Slider la
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Chanje slide chak 5 segond
+        setInterval(nextSlide, 5000);
+    </script>
 </body>
 </html>
