@@ -486,3 +486,30 @@ footer p { color: #888; }
     .btn-group .btn { width: 100%; }
     .cart-item { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
+
+/* --- EFE BOUTON BOOTSTRAP (PULSE) --- */
+@keyframes bootstrap-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(193, 18, 31, 0.7); /* Wouj prensipal la */
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(193, 18, 31, 0); /* Efè limyè k ap gaye */
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(193, 18, 31, 0);
+    }
+}
+
+/* Nou aplike efè a sou tout klas bouton nou yo */
+.btn, .cart-icon-btn, .btn-success {
+    animation: bootstrap-pulse 2s infinite;
+}
+
+/* Lè w pase sourit la oswa w manyen bouton an, efè a sispann yon ti moman pou w ka klike byen */
+.btn:hover, .cart-icon-btn:hover, .btn-success:hover {
+    animation: none;
+    transform: translateY(-3px) scale(1.05);
+}
