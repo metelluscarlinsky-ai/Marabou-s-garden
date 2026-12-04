@@ -7,16 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="top-bar">
-        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
-    </div>
-
     <header>
         <img src="logo-marabou.jpg" alt="Logo">
         <nav>
             <a href="/" class="active">Akèy</a>
             <a href="/menu">Menu</a>
             <a href="/ambians">Ambians</a>
+            <a href="/avis">Avis</a>
             <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
         </nav>
     </header>
@@ -53,22 +50,43 @@
         </div>
     </div>
 
-    <!-- Seksyon Poukisa Chwazi Nou -->
+    <!-- Seksyon Poukisa Chwazi Nou (NOUVO DESIGN) -->
     <section class="features-section">
-        <h2 class="page-title" style="margin-bottom: 30px; font-size: 2.5rem;">Poukisa Chwazi Nou</h2>
-        <div class="features-grid">
-            <div class="feature-card">
+        <h2 class="page-title" style="margin-bottom: 50px;">Poukisa Chwazi Nou</h2>
+        <div class="features-grid-pro">
+            
+            <div class="feature-card-pro">
+                <div class="feature-icon">
+                    <!-- SVG pou Engredyan -->
+                    <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,7V13L16,16L16.72,14.78L12.5,12.25V7H11Z" /></svg>
+                </div>
                 <h3>Engredyan Fre</h3>
                 <p>Nou itilize sèlman vyann ak legim ki fre chak jou pou n ka ba w pi bon gou nan peyi a.</p>
             </div>
-            <div class="feature-card">
+
+            <div class="feature-card-pro">
+                <div class="feature-icon">
+                    <!-- SVG pou Livrezon -->
+                    <svg viewBox="0 0 24 24"><path d="M3,4A2,2 0 0,0 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8H17V4M10,6L14,10L10,14V11H4V9H10M17,9.5H19.5L21.47,12H17M6,15.5A1.5,1.5 0 0,1 7.5,17A1.5,1.5 0 0,1 6,18.5A1.5,1.5 0 0,1 4.5,17A1.5,1.5 0 0,1 6,15.5M18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5Z" /></svg>
+                </div>
                 <h3>Livrezon Rapid</h3>
-                <p>Manje w ap rive cho, fre, epi nan tan rekò sou tout zòn nan vil la.</p>
+                <p>Manje w ap rive cho, fre, epi nan tan rekò sou tout zòn nan vil la. Nou konnen w grangou!</p>
             </div>
-            <div class="feature-card">
+
+            <div class="feature-card-pro">
+                <div class="feature-icon">
+                    <!-- SVG pou Pri -->
+                    <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,7V11H7V13H11V17H13V13H17V11H13V7H11Z" /></svg>
+                </div>
                 <h3>Bon Pri</h3>
                 <p>Nou ofri bon jan manje ak yon pri ki jis, pou tout moun ka jwi sa nou genyen.</p>
             </div>
+
+        </div>
+        
+        <!-- Bouton ki mennen sou paj avis la -->
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="/avis" class="btn btn-outline">Li Avis Kliyan Nou Yo</a>
         </div>
     </section>
 
@@ -86,40 +104,19 @@
         </div>
     </div>
 
-    <!-- Seksyon Eksperyans Kliyan (Testimonials) -->
-    <section class="testimonials-section">
-        <h2 class="page-title" style="margin-bottom: 40px;">Sa Kliyan Nou Yo Di</h2>
-        <div class="testimonial-grid">
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p>"Pi bon burger mwen te manje nan anpil tan! Vyann nan te byen kuit epi sòs la te gou. M ap tounen simenn pwochèn nan san dout."</p>
-                <div class="client-name">- Jean-Marc D.</div>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p>"Ambians lan trè bèl epi mizik lan byen chwazi. Mwen te pase yon bèl moman ak fanmi mwen. Sèvis la rapid anpil."</p>
-                <div class="client-name">- Sarah L.</div>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★☆</div>
-                <p>"Manje a te bon anpil epi livrezon an te rive byen vit. Mwen ta renmen yon ti kras plis pòsyon frit, men se te yon bèl eksperyans."</p>
-                <div class="client-name">- Kervens P.</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seksyon Mini Vlog -->
+    <!-- Mini Vlog -->
     <section class="vlog-section">
         <h2 class="page-title" style="margin-bottom: 20px;">Dekouvri Marabou's Garden an Videyo</h2>
         <p style="color: #bbb; max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem;">Gade yon ti moso nan sa k ap pase lakay nou chak jou. Bon manje, bon moun, bon vibe.</p>
-        
         <div class="video-wrapper">
-            <!-- Ranplase lyen YouTube sa a ak lyen vlog ou a lè w genyen l -->
             <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=1" title="Marabou's Garden Vlog" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
     </section>
 
     <footer>
+        <div class="top-bar">
+            LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
+        </div>
         <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
     </footer>
 
@@ -128,8 +125,7 @@
         function updateCartCount() {
             const cart = getCart();
             const count = cart.reduce((total, item) => total + item.quantity, 0);
-            const el = document.getElementById('cartCount');
-            if(el) el.innerText = count;
+            document.getElementById('cartCount').innerText = count;
         }
         updateCartCount();
 

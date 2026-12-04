@@ -36,7 +36,7 @@ body {
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 1px;
-    border-bottom: 1px solid #1e293b;
+    border-top: 1px solid #1e293b; margin-top: auto;
 }
 
 /* Header & Navbar */
@@ -619,3 +619,146 @@ footer p { color: #888; }
     height: 100%;
     border: none;
 }
+
+/* --- NOUVO DESIGN POU "CHWAZI NOU" (Pwofesyonèl) --- */
+.features-section {
+    padding: 80px 20px;
+    background-color: #121212;
+}
+
+.features-grid-pro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card-pro {
+    background: linear-gradient(145deg, #1e1e1e, #151515);
+    padding: 40px 30px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card-pro::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 3px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.feature-card-pro:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 30px rgba(193, 18, 31, 0.2);
+}
+
+.feature-card-pro:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(252, 163, 17, 0.1);
+    border-radius: 50%;
+    color: var(--accent-color);
+}
+
+.feature-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.feature-card-pro h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.feature-card-pro p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --- PAJ AVIS KLIYAN --- */
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .reviews-layout { grid-template-columns: 1fr; }
+}
+
+.review-form-box {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border-top: 4px solid var(--accent-color);
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.star-rating input { display: none; }
+
+.star-rating label {
+    font-size: 2rem;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #fbbf24;
+}
+
+.reviews-list-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.review-card {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.review-header h4 { color: var(--accent-color); }
+.review-header span { color: #94a3b8; font-size: 0.8rem; }
+.review-stars { color: #fbbf24; margin-bottom: 10px; font-size: 1.1rem;}
