@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Marabou</title>
+    <style>
+        /* CSS apa pou Admin lan pou l pa depann de style.css piblik la */
+        :root {
+            --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --primary: #c1121f; --accent: #fca311; --success: #4ade80;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); min-height: 100vh; }
+
+        /* Ekran Koneksyon */
+        #login-screen {
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('produits-1.jpg') center/cover;
+        }
+        .login-box {
+            background: var(--card); padding: 40px; border-radius: 10px; text-align: center;
+            width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-top: 5px solid var(--primary);
+        }
+        .login-box h2 { margin-bottom: 20px; color: var(--accent); }
+        .login-box input {
+            width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #334155;
+            background: #0f172a; color: white; font-size: 1rem;
+        }
+        .login-box button {
+            width: 100%; padding: 12px; background: var(--primary); color: white;
+            border: none; border-radius: 5px; font-size: 1.1rem; cursor: pointer; font-weight: bold;
+        }
+        .login-box button:hover { background: #a00e19; }
+
+        /* Dashboard */
+        #dashboard-screen { display: none; padding: 30px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #334155; padding-bottom: 15px; }
+        .header h1 { color: var(--accent); }
+        .logout-btn { background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        
+        .stats { display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; }
+        .stat-card { background: var(--card); padding: 20px; border-radius: 8px; flex: 1; min-width: 200px; border-left: 4px solid var(--primary); }
+        .stat-card h3 { color: #94a3b8; font-size: 0.9rem; margin-bottom: 5px; }
+        .stat-card .number { font-size: 2rem; font-weight: bold; color: var(--text); }
+
+        /* Tablo */
+        .table-container { background: var(--card); border-radius: 8px; padding: 20px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { padding: 15px; border-bottom: 2px solid #334155; color: var(--accent); }
+        td { padding: 15px; border-bottom: 1px solid #334155; vertical-align: top; }
+        .status-badge { padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .status-nouvo { background: #fca311; color: #000; }
+        .status-livre { background: var(--success); color: #000; }
+        .action-btn { background: #334155; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-top: 5px; font-size: 0.8rem; }
+        .action-btn:hover { background: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <!-- Ekran Koneksyon an -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>Admin Access</h2>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;">Antre modpas la pou w jere kòmand yo.</p>
+            <input type="password" id="admin-pass" placeholder="Modpas Sekrè...">
+            <button onclick="checkLogin()">Konekte</button>
+            <p id="login-error" style="color: #ef4444; margin-top: 10px; font-size: 0.9rem; display: none;">Modpas la pa bon.</p>
+        </div>
+    </div>
+
+    <!-- Dashboard lan (Kache pa default) -->
+    <div id="dashboard-screen">
+        <div class="header">
+            <h1>Marabou's Garden - Admin</h1>
+            <button class="logout-btn" onclick="logout()">Dekonekte</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Kòmand</h3>
+                <div class="number" id="total-orders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Kòmand k ap tann</h3>
+                <div class="number" id="pending-orders" style="color: #fca311;">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Lajan (HTG)</h3>
+                <div class="number" id="total-revenue" style="color: #4ade80;">0</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h2 style="margin-bottom: 15px;">Lis Kòmand yo</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Kliyan</th>
+                        <th>Atik</th>
+                        <th>Total</th>
+                        <th>Estati</th>
+                        <th>Aksyon</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body">
+                    <!-- Ranpli ak JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Modpas sekrè a (Ou ka chanje l nan kòd sa a)
+        const SECRET_PASSWORD = "marabou2026";
+
+        function checkLogin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === SECRET_PASSWORD) {
+                sessionStorage.setItem('isAdminLoggedIn', 'true');
+                showDashboard();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            window.location.reload();
+        }
+
+        function showDashboard() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard-screen').style.display = 'block';
+            loadOrders();
+        }
+
+        // Chaje kòmand yo soti sou sèvè a
+        async function loadOrders() {
+            try {
+                const response = await fetch('/api/admin/orders');
+                const orders = await response.json();
+                renderOrders(orders);
+            } catch (error) {
+                console.error("Erè pandan n ap chaje kòmand yo:", error);
+            }
+        }
+
+        function renderOrders(orders) {
+            const tbody = document.getElementById('orders-body');
+            tbody.innerHTML = '';
+            
+            let totalRev = 0;
+            let pending = 0;
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Poko gen okenn kòmand.</td></tr>';
+            }
+
+            // Triye yo pou pi nouvo a parèt anlè
+            orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach(order => {
+                totalRev += order.total;
+                if (order.status === "Nouvo") pending++;
+
+                const itemsList = order.items.map(i => `${i.quantity}x ${i.name}`).join('<br>');
+                const statusClass = order.status === "Nouvo" ? "status-nouvo" : "status-livre";
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${order.id}</strong><br><small style="color:#94a3b8">${new Date(order.createdAt).toLocaleTimeString()}</small></td>
+                    <td>${order.customer.non}<br><small style="color:#94a3b8">${order.customer.telefon}</small><br><small style="color:#94a3b8">${order.customer.adres}</small></td>
+                    <td>${itemsList}</td>
+                    <td><strong style="color:#fca311">${order.total} HTG</strong></td>
+                    <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+                    <td>
+                        ${order.status === "Nouvo" 
+                            ? `<button class="action-btn" onclick="updateStatus('${order.id}', 'Livre')">Make Livre</button>` 
+                            : `<span style="color:#4ade80; font-weight:bold;">Fini</span>`}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Mete stat yo ajou
+            document.getElementById('total-orders').innerText = orders.length;
+            document.getElementById('pending-orders').innerText = pending;
+            document.getElementById('total-revenue').innerText = totalRev.toLocaleString();
+        }
+
+        // Fonksyon pou chanje estati kòmand lan
+        async function updateStatus(orderId, newStatus) {
+            if(confirm("Ou sèten ou vle make kòmand sa a kòm livré ?")) {
+                try {
+                    await fetch(`/api/admin/orders/${orderId}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status: newStatus })
+                    });
+                    loadOrders(); // Rechaje tablo a
+                } catch (error) {
+                    alert("Erè pandan w ap mete ajou.");
+                }
+            }
+        }
+
+        // Tcheke si moun nan te deja konekte lè l ap rechaje paj la
+        if (sessionStorage.getItem('isAdminLoggedIn') === 'true') {
+            showDashboard();
+        }
+    </script>
+</body>
+</html>

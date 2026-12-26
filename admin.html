@@ -53,6 +53,13 @@
         .status-livre { background: var(--success); color: #000; }
         .action-btn { background: #334155; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-top: 5px; font-size: 0.8rem; }
         .action-btn:hover { background: var(--primary); }
+        /* NOUVO: koulè pou nouvo estati yo + bouton CSV */
+        .status-an-preparasyon { background: #38bdf8; color: #000; }
+        .status-an-wout { background: #a78bfa; color: #000; }
+        .status-anile { background: #ef4444; color: #fff; }
+        .action-btn.danger:hover { background: #ef4444; }
+        .csv-btn { background: #334155; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; margin-right: 10px; }
+        .csv-btn:hover { background: var(--primary); }
     </style>
 </head>
 <body>
@@ -72,7 +79,10 @@
     <div id="dashboard-screen">
         <div class="header">
             <h1>Marabou's Garden - Admin</h1>
-            <button class="logout-btn" onclick="logout()">Dekonekte</button>
+            <div>
+                <a class="csv-btn" href="/api/admin/orders.csv">Telechaje CSV</a>
+                <button class="logout-btn" onclick="logout()">Dekonekte</button>
+            </div>
         </div>
 
         <div class="stats">
@@ -111,23 +121,54 @@
     </div>
 
     <script>
-        // Modpas sekrè a (Ou ka chanje l nan kòd sa a)
-        const SECRET_PASSWORD = "marabou2026";
-
-        function checkLogin() {
+        // Modpas la PA nan kliyan an ankò: sèvè a verifye l (POST /api/admin/login) epi bay yon cookie sekirize.
+        async function checkLogin() {
             const pass = document.getElementById('admin-pass').value;
-            if (pass === SECRET_PASSWORD) {
-                sessionStorage.setItem('isAdminLoggedIn', 'true');
-                showDashboard();
-            } else {
-                document.getElementById('login-error').style.display = 'block';
+            const errEl = document.getElementById('login-error');
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pass })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    errEl.style.display = 'none';
+                    sessionStorage.setItem('isAdminLoggedIn', 'true'); // menm kle ak anvan (sèlman pou afichaj)
+                    showDashboard();
+                } else {
+                    errEl.innerText = data.message || 'Modpas la pa bon.';
+                    errEl.style.display = 'block';
+                }
+            } catch (error) {
+                errEl.innerText = 'Erè rezo. Eseye ankò.';
+                errEl.style.display = 'block';
             }
         }
 
-        function logout() {
+        async function logout() {
+            try { await fetch('/api/admin/logout', { method: 'POST' }); } catch (e) {}
             sessionStorage.removeItem('isAdminLoggedIn');
             window.location.reload();
         }
+
+        // Si sesyon an ekspire oswa pa gen cookie: retounen sou ekran koneksyon an
+        function backToLogin() {
+            sessionStorage.removeItem('isAdminLoggedIn');
+            document.getElementById('dashboard-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+        }
+
+        // Anpeche done kliyan yo vin HTML (pwoteksyon XSS)
+        function esc(v) {
+            return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        document.getElementById('admin-pass').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') checkLogin();
+        });
 
         function showDashboard() {
             document.getElementById('login-screen').style.display = 'none';
@@ -139,6 +180,7 @@
         async function loadOrders() {
             try {
                 const response = await fetch('/api/admin/orders');
+                if (response.status === 401) { backToLogin(); return; }
                 const orders = await response.json();
                 renderOrders(orders);
             } catch (error) {
@@ -159,23 +201,27 @@
 
             // Triye yo pou pi nouvo a parèt anlè
             orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach(order => {
-                totalRev += order.total;
-                if (order.status === "Nouvo") pending++;
+                // Kòmand anile pa konte nan lajan an; "k ap tann" = poko Livre ni Anile
+                if (order.status !== "Anile") totalRev += order.total;
+                if (order.status !== "Livre" && order.status !== "Anile") pending++;
 
-                const itemsList = order.items.map(i => `${i.quantity}x ${i.name}`).join('<br>');
-                const statusClass = order.status === "Nouvo" ? "status-nouvo" : "status-livre";
+                const itemsList = order.items.map(i => `${i.quantity}x ${esc(i.name)}`).join('<br>');
+                const statusClass = "status-" + String(order.status).toLowerCase().replace(/\s+/g, '-');
+                const nextStep = { "Nouvo": "An Preparasyon", "An Preparasyon": "An Wout" }[order.status];
                 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><strong>${order.id}</strong><br><small style="color:#94a3b8">${new Date(order.createdAt).toLocaleTimeString()}</small></td>
-                    <td>${order.customer.non}<br><small style="color:#94a3b8">${order.customer.telefon}</small><br><small style="color:#94a3b8">${order.customer.adres}</small></td>
+                    <td><strong>${esc(order.id)}</strong><br>${order.trackingCode ? '<small style="color:#94a3b8">Kòd: ' + esc(order.trackingCode) + '</small><br>' : ''}<small style="color:#94a3b8">${new Date(order.createdAt).toLocaleTimeString()}</small></td>
+                    <td>${esc(order.customer.non)}<br><small style="color:#94a3b8">${esc(order.customer.telefon)}</small><br><small style="color:#94a3b8">${esc(order.customer.adres)}</small></td>
                     <td>${itemsList}</td>
-                    <td><strong style="color:#fca311">${order.total} HTG</strong></td>
-                    <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+                    <td><strong style="color:#fca311">${order.total} HTG</strong>${order.discount > 0 ? '<br><small style="color:#4ade80">Rabè: -' + order.discount + '</small>' : ''}</td>
+                    <td><span class="status-badge ${statusClass}">${esc(order.status)}</span></td>
                     <td>
-                        ${order.status === "Nouvo" 
-                            ? `<button class="action-btn" onclick="updateStatus('${order.id}', 'Livre')">Make Livre</button>` 
-                            : `<span style="color:#4ade80; font-weight:bold;">Fini</span>`}
+                        ${order.status !== "Livre" && order.status !== "Anile"
+                            ? (nextStep ? `<button class="action-btn" onclick="updateStatus('${esc(order.id)}', '${nextStep}')">Mete ${nextStep}</button><br>` : '')
+                              + `<button class="action-btn" onclick="updateStatus('${esc(order.id)}', 'Livre')">Make Livre</button><br>`
+                              + `<button class="action-btn danger" onclick="updateStatus('${esc(order.id)}', 'Anile')">Anile</button>`
+                            : `<span style="color:${order.status === "Livre" ? "#4ade80" : "#ef4444"}; font-weight:bold;">${order.status === "Livre" ? "Fini" : "Anile"}</span>`}
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -189,13 +235,18 @@
 
         // Fonksyon pou chanje estati kòmand lan
         async function updateStatus(orderId, newStatus) {
-            if(confirm("Ou sèten ou vle make kòmand sa a kòm livré ?")) {
+            const question = newStatus === "Livre"
+                ? "Ou sèten ou vle make kòmand sa a kòm livré ?"
+                : `Ou sèten ou vle mete kòmand sa a "${newStatus}" ?`;
+            if(confirm(question)) {
                 try {
-                    await fetch(`/api/admin/orders/${orderId}`, {
+                    const response = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ status: newStatus })
                     });
+                    if (response.status === 401) { backToLogin(); return; }
+                    if (!response.ok) { alert("Erè pandan w ap mete ajou."); return; }
                     loadOrders(); // Rechaje tablo a
                 } catch (error) {
                     alert("Erè pandan w ap mete ajou.");

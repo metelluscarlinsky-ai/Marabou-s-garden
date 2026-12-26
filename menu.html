@@ -23,6 +23,13 @@
     <div class="page-container">
         <h1 class="page-title">Meni Nou Yo</h1>
         
+        <!-- NOUVO: rechèch pou filtre atik yo -->
+        <div style="max-width: 420px; margin: 0 auto 25px;">
+            <input type="search" id="menuSearch" placeholder="Chèche yon atik..." aria-label="Chèche yon atik nan meni an"
+                   style="width:100%; padding:12px; border-radius:6px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:1rem;">
+            <p id="menuEmpty" style="display:none; text-align:center; color:#94a3b8; margin-top:12px;">Pa gen okenn atik ki koresponn.</p>
+        </div>
+
         <div class="menu-grid">
             <div class="menu-item">
                 <img src="produits-1.jpg" alt="Marabou Burger">
@@ -102,6 +109,18 @@
         }
 
         updateCartCount();
+
+        // NOUVO: filtre atik yo pandan w ap tape
+        document.getElementById('menuSearch').addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            let shown = 0;
+            document.querySelectorAll('.menu-item').forEach(function (card) {
+                const match = card.innerText.toLowerCase().indexOf(q) !== -1;
+                card.style.display = match ? '' : 'none';
+                if (match) shown++;
+            });
+            document.getElementById('menuEmpty').style.display = shown === 0 ? 'block' : 'none';
+        });
     </script>
 </body>
 </html>

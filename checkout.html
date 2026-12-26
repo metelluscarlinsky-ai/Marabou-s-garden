@@ -41,6 +41,10 @@
                     <label for="adres">Adrès Livrezon:</label>
                     <textarea id="adres" rows="3" required placeholder="Mete adrès kote w vle manje a rive"></textarea>
                 </div>
+                <div class="form-group">
+                    <label for="kupon">Kòd kupon (opsyonèl):</label>
+                    <input type="text" id="kupon" maxlength="30" autocomplete="off" placeholder="Egz: MARABOU10">
+                </div>
                 <button type="submit" class="btn btn-success" style="width: 100%;">Konfime Kòmand lan</button>
             </form>
             <p id="orderMessage" style="margin-top: 20px; text-align: center; font-weight: bold; font-size: 1.1rem;"></p>
@@ -128,7 +132,8 @@
                     telefon: document.getElementById('telefon').value,
                     adres: document.getElementById('adres').value
                 },
-                items: cart
+                items: cart,
+                coupon: document.getElementById('kupon').value.trim()
             };
 
             try {
@@ -144,6 +149,22 @@
                 if (result.success) {
                     msgEl.style.color = "var(--success-color)";
                     msgEl.innerText = result.message;
+                    // NOUVO: montre ID a, kòd swivi a, rabè a, ak lyen pou swiv kòmand lan
+                    if (result.orderId && result.trackingCode) {
+                        const info = document.createElement('div');
+                        info.style.cssText = 'margin-top:15px; line-height:1.8;';
+                        info.append('ID kòmand: ' + result.orderId, document.createElement('br'),
+                                    'Kòd swivi: ' + result.trackingCode, document.createElement('br'));
+                        if (result.discount > 0) info.append('Rabè kupon: -' + result.discount + ' HTG', document.createElement('br'));
+                        if (typeof result.total === 'number') info.append('Total pou peye: ' + result.total + ' HTG', document.createElement('br'));
+                        const link = document.createElement('a');
+                        link.href = '/track?code=' + encodeURIComponent(result.trackingCode);
+                        link.className = 'btn';
+                        link.style.cssText = 'display:inline-block; margin-top:10px; text-decoration:none;';
+                        link.textContent = 'Swiv kòmand ou';
+                        info.appendChild(link);
+                        msgEl.appendChild(info);
+                    }
                     localStorage.removeItem('marabouCart'); // Vide panye a
                     updateCartUI();
                     this.reset();

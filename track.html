@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiv Kòmand - Marabou's Garden</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="track.css">
+</head>
+<body>
+    <header>
+        <img src="logo-marabou.jpg" alt="Logo">
+        <nav>
+            <a href="/">Akèy</a>
+            <a href="/menu">Menu</a>
+            <a href="/ambians">Ambians</a>
+            <a href="/avis">Avis</a>
+            <a href="/track" class="active">Swiv Kòmand</a>
+            <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <h1 class="page-title">Swiv Kòmand Ou</h1>
+
+        <div class="track-box">
+            <form id="trackForm" class="track-form" novalidate>
+                <div class="form-group">
+                    <label for="code">Kòd swivi a (6 karaktè) oswa ID kòmand lan:</label>
+                    <input type="text" id="code" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Egz: K7M2QX oswa MAR-0001" required>
+                </div>
+                <button type="submit" class="btn" id="trackBtn">Chèche</button>
+            </form>
+            <p id="trackMsg" class="track-msg" role="alert"></p>
+            <div id="trackResult" aria-live="polite"></div>
+        </div>
+    </div>
+
+        <div class="top-bar">
+        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+    </footer>
+
+    <script>
+        // Kontè panye (menm kòd ak lòt paj yo)
+        function getCart() { try { return JSON.parse(localStorage.getItem('marabouCart')) || []; } catch (e) { return []; } }
+        (function () {
+            var el = document.getElementById('cartCount');
+            if (el) el.innerText = getCart().reduce(function (t, i) { return t + i.quantity; }, 0);
+        })();
+
+        var STEPS = [
+            { key: 'Nouvo', icon: '🧾', label: 'Nouvo' },
+            { key: 'An Preparasyon', icon: '👨‍🍳', label: 'An Preparasyon' },
+            { key: 'An Wout', icon: '🛵', label: 'An Wout' },
+            { key: 'Livre', icon: '✅', label: 'Livre' }
+        ];
+        var RESTO_TEL = '(509) 1234-5678';
+        var POLL_MS = 30000;
+        var currentCode = '';
+        var timer = null;
+
+        function h(tag, attrs, kids) {
+            var el = document.createElement(tag);
+            Object.keys(attrs || {}).forEach(function (k) {
+                if (k === 'text') el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]);
+            });
+            (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+            return el;
+        }
+        function money(n) { return Number(n || 0).toLocaleString() + ' HTG'; }
+        function slug(s) { return String(s).toLowerCase().replace(/\s+/g, '-'); }
+        function setMsg(text, isErr) {
+            var m = document.getElementById('trackMsg');
+            m.textContent = text || '';
+            m.className = 'track-msg' + (isErr ? ' err' : '');
+        }
+
+        function render(o) {
+            var box = document.getElementById('trackResult');
+            box.textContent = '';
+            var cancelled = o.status === 'Anile';
+            var idx = STEPS.findIndex(function (s) { return s.key === o.status; });
+
+            var tl = h('ol', { 'class': 'timeline' + (cancelled ? ' cancelled' : '') });
+            STEPS.forEach(function (s, i) {
+                var cls = !cancelled && i < idx ? 'done' : (!cancelled && i === idx ? 'current' : '');
+                if (!cancelled && o.status === 'Livre' && i === idx) cls = 'done';
+                var li = h('li', { 'class': cls }, [h('div', { 'class': 'ico', 'aria-hidden': 'true', text: s.icon }), h('span', { text: s.label })]);
+                if (cls === 'current') li.setAttribute('aria-current', 'step');
+                tl.appendChild(li);
+            });
+
+            var rows = (o.items || []).map(function (i) {
+                return h('tr', {}, [h('td', { text: i.quantity + ' x ' + i.name }), h('td', { text: money(i.price * i.quantity) })]);
+            });
+            if (o.discount > 0) rows.push(h('tr', {}, [h('td', { text: 'Rabè (' + (o.coupon || 'kupon') + ')' }), h('td', { text: '- ' + money(o.discount) })]));
+            rows.push(h('tr', { 'class': 'track-total' }, [h('td', { text: 'Total' }), h('td', { text: money(o.total) })]));
+
+            var meta = h('p', { 'class': 'track-meta' }, [
+                h('strong', { text: 'Kliyan: ' }), o.customer.non, h('br'),
+                h('strong', { text: 'Telefòn: ' }), o.customer.telefon || '-', h('br'),
+                o.customer.adres ? h('strong', { text: 'Adrès: ' }) : null, o.customer.adres || null, o.customer.adres ? h('br') : null,
+                h('small', { text: 'Pase kòmand: ' + new Date(o.createdAt).toLocaleString() })
+            ]);
+
+            var card = h('div', { 'class': 'track-card' }, [
+                h('div', { 'class': 'track-head' }, [
+                    h('div', { 'class': 'track-id', text: o.id }),
+                    h('span', { 'class': 'track-badge s-' + slug(o.status), text: o.status })
+                ]),
+                tl,
+                cancelled ? h('div', { 'class': 'track-cancel', text: 'Kòmand sa a anile. Si w gen kesyon, rele nou: ' + RESTO_TEL }) : null,
+                h('h3', { text: 'Detay kòmand lan', style: 'margin-top:22px' }),
+                h('table', { 'class': 'track-items' }, [h('tbody', {}, rows)]),
+                meta,
+                o.masked ? h('p', { 'class': 'track-note', text: 'Pou wè telefòn ak adrès konplè, itilize kòd swivi 6 karaktè ou te resevwa a.' }) : null,
+                h('div', { 'class': 'track-actions' }, [
+                    h('button', { 'class': 'btn', type: 'button', id: 'refreshBtn', text: 'Mete ajou' }),
+                    h('a', { 'class': 'btn btn-outline', href: 'tel:+50912345678', text: 'Rele restoran an: ' + RESTO_TEL }),
+                    h('small', { 'class': 'track-note', id: 'updatedAt', text: 'Dènye mizajou: ' + new Date().toLocaleTimeString() })
+                ])
+            ]);
+            box.appendChild(card);
+            document.getElementById('refreshBtn').addEventListener('click', function () { load(currentCode, true); });
+        }
+
+        function schedule(order) {
+            clearTimeout(timer);
+            if (order && order.status !== 'Livre' && order.status !== 'Anile') timer = setTimeout(function () { load(currentCode, false); }, POLL_MS);
+        }
+
+        async function load(code, manual) {
+            code = String(code || '').trim().toUpperCase();
+            if (!code) { setMsg('Antre kòd swivi a oswa ID kòmand lan.', true); return; }
+            currentCode = code;
+            var btn = document.getElementById('trackBtn');
+            btn.disabled = true;
+            if (manual !== false) setMsg('Ap chèche...', false);
+            try {
+                var res = await fetch('/api/track/' + encodeURIComponent(code), { cache: 'no-store' });
+                var data = await res.json();
+                if (!res.ok) {
+                    document.getElementById('trackResult').textContent = '';
+                    clearTimeout(timer);
+                    setMsg(data.message || 'Pa jwenn kòmand lan.', true);
+                } else {
+                    setMsg('', false);
+                    render(data);
+                    schedule(data);
+                    history.replaceState(null, '', '/track?code=' + encodeURIComponent(code));
+                }
+            } catch (e) {
+                setMsg('Erè rezo. Tanpri eseye ankò.', true);
+                schedule({ status: 'Nouvo' });
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        document.getElementById('trackForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            load(document.getElementById('code').value, true);
+        });
+
+        var initial = new URLSearchParams(location.search).get('code');
+        if (initial) { document.getElementById('code').value = initial; load(initial, true); }
+    </script>
+</body>
+</html>

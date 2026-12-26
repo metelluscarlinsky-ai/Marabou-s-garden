@@ -1,0 +1,15 @@
+{
+  "name": "marabou-garden",
+  "version": "1.0.0",
+  "description": "Site ofisyèl pou Marabou's Garden Bar & Grill",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
