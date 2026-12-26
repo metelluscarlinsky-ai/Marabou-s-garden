@@ -8,31 +8,42 @@
 </head>
 <body>
     <header>
-        <img src="logo-marabou.jpg" alt="Logo">
-        <nav>
+        <a href="/" class="brand" aria-label="Marabou's Garden — Akèy">
+            <img src="logo-marabou.jpg" alt="Logo Marabou's Garden">
+            <span class="brand-text">Marabou's Garden<small>Bar &amp; Grill</small></span>
+        </a>
+        <nav aria-label="Navigasyon prensipal">
             <a href="/">Akèy</a>
             <a href="/menu" class="active">Menu</a>
             <a href="/ambians">Ambians</a>
+            <a href="/avis">Avis</a>
+            <a href="/rezervasyon">Rezèvasyon</a>
+            <a href="/track">Swiv Kòmand</a>
             <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
         </nav>
     </header>
 
-    <!-- Bwat Toast la kache la a -->
-    <div id="toast" class="toast-notification">Ajoute nan panye w.</div>
+    <div id="toast" class="toast-notification" role="status" aria-live="polite">Ajoute nan panye w.</div>
+    <a href="/checkout" class="cart-bar" id="cartBar" aria-label="Wè panye a"><span id="cartBarText">Wè panye a (0)</span><span id="cartBarTotal">0 HTG</span></a>
 
     <div class="page-container">
+        <span class="eyebrow">Gou ki fè w tounen</span>
         <h1 class="page-title">Meni Nou Yo</h1>
-        
-        <!-- NOUVO: rechèch pou filtre atik yo -->
-        <div style="max-width: 420px; margin: 0 auto 25px;">
-            <input type="search" id="menuSearch" placeholder="Chèche yon atik..." aria-label="Chèche yon atik nan meni an"
-                   style="width:100%; padding:12px; border-radius:6px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:1rem;">
-            <p id="menuEmpty" style="display:none; text-align:center; color:#94a3b8; margin-top:12px;">Pa gen okenn atik ki koresponn.</p>
+
+        <div class="chips" role="group" aria-label="Filtre pa kategori">
+            <button class="chip on" type="button" data-filter="tout">Tout</button>
+            <button class="chip" type="button" data-filter="burger">Burger</button>
+            <button class="chip" type="button" data-filter="kombo">Kombo</button>
+            <button class="chip" type="button" data-filter="spesyal">Spesyal</button>
+        </div>
+        <div class="search-box">
+            <input type="search" id="menuSearch" placeholder="Chèche yon atik..." aria-label="Chèche yon atik nan meni an">
+            <p id="menuEmpty" style="display:none; text-align:center; color:var(--muted); margin-top:12px;">Pa gen okenn atik ki koresponn.</p>
         </div>
 
         <div class="menu-grid">
-            <div class="menu-item">
-                <img src="produits-1.jpg" alt="Marabou Burger">
+            <div class="menu-item" data-cat="burger">
+                <span class="ribbon">Pi Popilè</span><img src="produits-1.jpg" alt="Marabou Burger" loading="lazy">
                 <div class="menu-item-info">
                     <h3>Marabou Burger</h3>
                     <p>Yon burger fonse, ak fwomaj fonn ak sòs sekrè lakay nou.</p>
@@ -40,8 +51,8 @@
                     <button class="btn" onclick="addToCart('Marabou Burger', 1500)">Ajoute nan Panye</button>
                 </div>
             </div>
-            <div class="menu-item">
-                <img src="produits-2.jpg" alt="Garden Special">
+            <div class="menu-item" data-cat="spesyal">
+                <img src="produits-2.jpg" alt="Garden Special" loading="lazy">
                 <div class="menu-item-info">
                     <h3>Garden Special</h3>
                     <p>Vini dekouvri gou inik sa a ak frit alawonnfrit.</p>
@@ -49,8 +60,8 @@
                     <button class="btn" onclick="addToCart('Garden Special', 1200)">Ajoute nan Panye</button>
                 </div>
             </div>
-            <div class="menu-item">
-                <img src="produit-3.jpg" alt="Kombò Grill">
+            <div class="menu-item" data-cat="kombo">
+                <span class="ribbon">Bon Pri</span><img src="produit-3.jpg" alt="Kombò Grill" loading="lazy">
                 <div class="menu-item-info">
                     <h3>Kombò Grill</h3>
                     <p>Burger, frit, ak yon bwason fre pou konplete repa w.</p>
@@ -61,65 +72,84 @@
         </div>
     </div>
 
-        <div class="top-bar">
-        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
-    </div>
+    <div class="promo-strip">LIVREZON DISPONIBL · PASE KÒMAND OU KOUNYE A · TÈL: (509) 1234-5678</div>
 
-    <footer>
-        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><img src="logo-marabou.jpg" alt="" loading="lazy">Marabou's Garden</div>
+                <p style="margin:0;max-width:300px">Bon vibe, bon manje. Burger, gou ak ambians pou chak okazyon. Kòmande an liy epi swiv kòmand ou an dirèk.</p>
+            </div>
+            <div>
+                <h4>Navigasyon</h4>
+                <a href="/">Akèy</a><a href="/menu">Menu</a><a href="/ambians">Ambians</a><a href="/avis">Avis kliyan</a>
+            </div>
+            <div>
+                <h4>Sèvis</h4>
+                <a href="/checkout">Kòmande an liy</a><a href="/track">Swiv kòmand ou</a><a href="/rezervasyon">Rezève yon tab</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="tel:+50912345678">(509) 1234-5678</a>
+                <a href="/rezervasyon">Rezèvasyon</a>
+            </div>
+        </div>
+        <div class="footer-copy">&copy; 2026 Marabou's Garden Bar &amp; Grill. Tout dwa rezève.</div>
     </footer>
 
     <script>
-        function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
-        
+        function getCart() { try { return JSON.parse(localStorage.getItem('marabouCart')) || []; } catch (e) { return []; } }
         function updateCartCount() {
             const cart = getCart();
             const count = cart.reduce((total, item) => total + item.quantity, 0);
-            document.getElementById('cartCount').innerText = count;
+            const sum = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+            const el = document.getElementById('cartCount');
+            if (el) el.innerText = count;
+            const bar = document.getElementById('cartBar');
+            if (bar) {
+                bar.classList.toggle('show', count > 0);
+                document.getElementById('cartBarText').innerText = 'Wè panye a (' + count + ')';
+                document.getElementById('cartBarTotal').innerText = sum.toLocaleString() + ' HTG';
+            }
         }
-
-        // Fonksyon pou montre bèl ti bwat mesaj la
         let toastTimeout;
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.innerText = message;
-            toast.classList.add('show'); // Fè l parèt
-            
+            toast.classList.add('show');
             clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('show'); // Kache l apre 3 segond
-            }, 3000);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
         }
-
         function addToCart(name, price) {
             let cart = getCart();
             const existingItem = cart.find(item => item.name === name);
-            
-            if (existingItem) {
-                existingItem.quantity += 1;
-            } else {
-                cart.push({ name, price, quantity: 1 });
-            }
-            
+            if (existingItem) existingItem.quantity += 1; else cart.push({ name, price, quantity: 1 });
             localStorage.setItem('marabouCart', JSON.stringify(cart));
             updateCartCount();
-            
-            // Nou ranplase alert la ak showToast
             showToast(name + ' ajoute nan panye w.');
         }
-
         updateCartCount();
 
-        // NOUVO: filtre atik yo pandan w ap tape
-        document.getElementById('menuSearch').addEventListener('input', function () {
-            const q = this.value.trim().toLowerCase();
+        // Filtre: kategori + rechèch ansanm
+        let activeFilter = 'tout';
+        function applyFilter() {
+            const q = document.getElementById('menuSearch').value.trim().toLowerCase();
             let shown = 0;
             document.querySelectorAll('.menu-item').forEach(function (card) {
-                const match = card.innerText.toLowerCase().indexOf(q) !== -1;
+                const match = (activeFilter === 'tout' || card.dataset.cat === activeFilter) && card.innerText.toLowerCase().indexOf(q) !== -1;
                 card.style.display = match ? '' : 'none';
                 if (match) shown++;
             });
             document.getElementById('menuEmpty').style.display = shown === 0 ? 'block' : 'none';
+        }
+        document.getElementById('menuSearch').addEventListener('input', applyFilter);
+        document.querySelectorAll('.chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+                chip.classList.add('on');
+                activeFilter = chip.dataset.filter;
+                applyFilter();
+            });
         });
     </script>
 </body>

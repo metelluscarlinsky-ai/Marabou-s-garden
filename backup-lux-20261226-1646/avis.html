@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avis Kliyan - Marabou's Garden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="logo-marabou.jpg" alt="Logo">
+        <nav>
+            <a href="/">Akèy</a>
+            <a href="/menu">Menu</a>
+            <a href="/ambians">Ambians</a>
+            <a href="/avis" class="active">Avis</a>
+            <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <h1 class="page-title">Sa Kliyan Nou Yo Di</h1>
+        
+        <div class="reviews-layout">
+            <!-- Fòm pou kite avis -->
+            <div class="review-form-box">
+                <h2 style="color: var(--accent-color); margin-bottom: 20px;">Kite yon Avis</h2>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label>Non w:</label>
+                        <input type="text" id="revName" required placeholder="Non w oswa initial ou">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Kijan ou evalye nou?</label>
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5" required /><label for="star5">★</label>
+                            <input type="radio" id="star4" name="rating" value="4" /><label for="star4">★</label>
+                            <input type="radio" id="star3" name="rating" value="3" /><label for="star3">★</label>
+                            <input type="radio" id="star2" name="rating" value="2" /><label for="star2">★</label>
+                            <input type="radio" id="star1" name="rating" value="1" /><label for="star1">★</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kòmantè w:</label>
+                        <textarea id="revComment" rows="4" required placeholder="Pale de eksperyans ou..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Voye Avis la</button>
+                </form>
+                <p id="reviewMsg" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+            </div>
+
+            <!-- Lis Avis yo -->
+            <div>
+                <h2 style="color: #fff; margin-bottom: 20px;">Dènye Kòmantè yo</h2>
+                <div class="reviews-list-box" id="reviewsList">
+                    <!-- Ranpli ak JS -->
+                    <p style="color: #94a3b8;">Ap chaje kòmantè yo...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="top-bar">
+            LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
+        </div>
+        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+    </footer>
+
+    <script>
+        // Jere Kontè Panye
+        function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').innerText = count;
+        }
+        updateCartCount();
+
+        // Chaje Avis yo
+        async function loadReviews() {
+            try {
+                const response = await fetch('/api/reviews');
+                const reviews = await response.json();
+                const list = document.getElementById('reviewsList');
+                list.innerHTML = '';
+
+                if(reviews.length === 0) {
+                    list.innerHTML = '<p style="color: #94a3b8;">Poko gen okenn avis. Se ou menm ki premye a!</p>';
+                    return;
+                }
+
+                reviews.forEach(rev => {
+                    const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                    const date = new Date(rev.date).toLocaleDateString();
+                    
+                    const card = document.createElement('div');
+                    card.className = 'review-card';
+                    card.innerHTML = `
+                        <div class="review-header">
+                            <h4>${rev.name}</h4>
+                            <span>${date}</span>
+                        </div>
+                        <div class="review-stars">${stars}</div>
+                        <p style="color: #ddd; font-style: italic;">"${rev.comment}"</p>
+                    `;
+                    list.appendChild(card);
+                });
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        // Voye yon nouvo avis
+        document.getElementById('reviewForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerText = "Ap voye...";
+            btn.disabled = true;
+
+            const data = {
+                name: document.getElementById('revName').value,
+                rating: document.querySelector('input[name="rating"]:checked').value,
+                comment: document.getElementById('revComment').value
+            };
+
+            try {
+                const response = await fetch('/api/reviews', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                
+                const msgEl = document.getElementById('reviewMsg');
+                if(result.success) {
+                    msgEl.style.color = "var(--success-color)";
+                    msgEl.innerText = "Mèsi anpil! Avis ou a parèt.";
+                    this.reset();
+                    loadReviews(); // Rechaje lis la
+                } else {
+                    msgEl.style.color = "#ef4444";
+                    msgEl.innerText = result.message;
+                }
+            } catch(e) {
+                document.getElementById('reviewMsg').innerText = "Erè rezo.";
+            } finally {
+                btn.innerText = "Voye Avis la";
+                btn.disabled = false;
+            }
+        });
+
+        loadReviews();
+    </script>
+</body>
+</html>

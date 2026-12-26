@@ -1,0 +1,764 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #c1121f;
+    --bg-color: #121212;
+    --text-color: #f1f1f1;
+    --accent-color: #fca311;
+    --card-bg: #1e1e1e;
+    --success-color: #4ade80;
+    --blue-strap: #0f172a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Blue Strap (Top Bar) */
+.top-bar {
+    background-color: var(--blue-strap);
+    color: #94a3b8;
+    text-align: center;
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-top: 1px solid #1e293b; margin-top: auto;
+}
+
+/* Header & Navbar */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: rgba(18, 18, 18, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--primary-color);
+    backdrop-filter: blur(10px);
+}
+
+header img {
+    height: 60px;
+    border-radius: 8px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary-color);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s;
+}
+
+nav a:hover::after, nav a.active::after {
+    width: 100%;
+}
+
+.cart-icon-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.cart-icon-btn:hover {
+    background-color: #a00e19;
+}
+
+/* Bouton */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #a00e19;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(193, 18, 31, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: #000;
+}
+
+.btn-success:hover {
+    background-color: #22c55e;
+    box-shadow: 0 5px 15px rgba(74, 222, 128, 0.4);
+}
+
+/* Slider (Carousel) */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 85vh;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.slide-overlay h1 {
+    font-size: 4.5rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    animation: slideDown 1s ease-out;
+}
+
+.slide-overlay p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin-bottom: 40px;
+    animation: slideUp 1s ease-out;
+}
+
+.btn-group {
+    display: flex;
+    gap: 20px;
+    animation: slideUp 1.2s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Seksyon "Poukisa Chwazi Nou" */
+.features-section {
+    padding: 80px 20px;
+    background-color: var(--bg-color);
+    text-align: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border-bottom: 4px solid var(--primary-color);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.feature-card p {
+    color: #bbb;
+    font-size: 0.95rem;
+}
+
+/* Bann Pwodwi k ap Defile */
+.marquee-section {
+    background-color: var(--card-bg);
+    padding: 20px 0;
+    border-top: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: scrollMarquee 25s linear infinite;
+}
+
+.marquee-content img {
+    height: 150px;
+    width: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0 15px;
+    vertical-align: middle;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+
+.marquee-content img:hover {
+    transform: scale(1.1);
+    border: 2px solid var(--accent-color);
+}
+
+@keyframes scrollMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Paj Enfòmasyon jeneral */
+.page-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    flex: 1;
+    width: 100%;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 40px;
+}
+
+/* Menu Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.menu-item {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+}
+
+.menu-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.menu-item-info {
+    padding: 20px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-item h3 {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.menu-item .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.menu-item p {
+    color: #bbb;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* Ambians (FIX IMAJ LA) */
+.ambiance-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 50px;
+}
+
+.ambiance-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.ambiance-text h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.ambiance-img {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+/* Fiks pou imaj la pa depase limit */
+.ambiance-img img {
+    width: 100%;
+    max-width: 500px; /* Li p ap janm pi laj pase 500px */
+    height: auto;
+    max-height: 600px; /* Li p ap janm pi long pase 600px */
+    object-fit: cover; /* Kouvri espas la san defòme */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(193, 18, 31, 0.4);
+    border: 5px solid var(--card-bg);
+}
+
+/* Panye ak Checkout */
+.cart-container {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 30px;
+    border-top: 5px solid var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+
+.cart-item-info h4 { color: var(--accent-color); font-size: 1.2rem; }
+.cart-item-info p { color: #bbb; font-size: 0.9rem; }
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-controls button {
+    background-color: #333;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: background 0.3s;
+}
+
+.cart-controls button:hover { background-color: var(--primary-color); }
+
+.cart-total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--accent-color); }
+.form-group input, .form-group textarea {
+    width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333;
+    background-color: #121212; color: white; font-size: 1rem;
+}
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); }
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #000;
+    margin-top: auto;
+    border-top: 1px solid #333;
+}
+footer p { color: #888; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; padding: 15px; }
+    nav { flex-wrap: wrap; justify-content: center; }
+    .slide-overlay h1 { font-size: 2.5rem; }
+    .slide-overlay p { font-size: 1.1rem; }
+    .btn-group { flex-direction: column; width: 100%; }
+    .btn-group .btn { width: 100%; }
+    .cart-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* --- EFE BOUTON BOOTSTRAP (PULSE) --- */
+@keyframes bootstrap-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(193, 18, 31, 0.7); /* Wouj prensipal la */
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(193, 18, 31, 0); /* Efè limyè k ap gaye */
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(193, 18, 31, 0);
+    }
+}
+
+/* Nou aplike efè a sou tout klas bouton nou yo */
+.btn, .cart-icon-btn, .btn-success {
+    animation: bootstrap-pulse 2s infinite;
+}
+
+/* Lè w pase sourit la oswa w manyen bouton an, efè a sispann yon ti moman pou w ka klike byen */
+.btn:hover, .cart-icon-btn:hover, .btn-success:hover {
+    animation: none;
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* --- TOAST NOTIFICATION (Ranplase alert) --- */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--card-bg);
+    color: white;
+    padding: 15px 25px;
+    border-left: 5px solid var(--success-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    z-index: 9999;
+    transform: translateX(150%); /* Kache l deyò ekran an */
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.toast-notification.show {
+    transform: translateX(0); /* Fè l antre */
+}
+
+/* --- SEKSYON EKSPERYANS KLIYAN (TESTIMONIALS) --- */
+.testimonials-section {
+    padding: 80px 20px;
+    background-color: #1a1a1a;
+    text-align: center;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border-top: 3px solid var(--accent-color);
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    font-size: 5rem;
+    color: rgba(252, 163, 17, 0.1);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-family: serif;
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.testimonial-card p {
+    color: #ddd;
+    font-style: italic;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.client-name {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* --- SEKSYON MINI VLOG --- */
+.vlog-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: var(--bg-color);
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* Rapò 16:9 pou vidyo */
+    height: 0;
+    max-width: 800px;
+    margin: 30px auto 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(193, 18, 31, 0.3);
+    border: 3px solid var(--card-bg);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* --- NOUVO DESIGN POU "CHWAZI NOU" (Pwofesyonèl) --- */
+.features-section {
+    padding: 80px 20px;
+    background-color: #121212;
+}
+
+.features-grid-pro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card-pro {
+    background: linear-gradient(145deg, #1e1e1e, #151515);
+    padding: 40px 30px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card-pro::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 3px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.feature-card-pro:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 30px rgba(193, 18, 31, 0.2);
+}
+
+.feature-card-pro:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(252, 163, 17, 0.1);
+    border-radius: 50%;
+    color: var(--accent-color);
+}
+
+.feature-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.feature-card-pro h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.feature-card-pro p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --- PAJ AVIS KLIYAN --- */
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .reviews-layout { grid-template-columns: 1fr; }
+}
+
+.review-form-box {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border-top: 4px solid var(--accent-color);
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.star-rating input { display: none; }
+
+.star-rating label {
+    font-size: 2rem;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #fbbf24;
+}
+
+.reviews-list-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.review-card {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.review-header h4 { color: var(--accent-color); }
+.review-header span { color: #94a3b8; font-size: 0.8rem; }
+.review-stars { color: #fbbf24; margin-bottom: 10px; font-size: 1.1rem;}

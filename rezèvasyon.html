@@ -8,12 +8,18 @@
 </head>
 <body>
     <header>
-        <img src="logo-marabou.jpg" alt="Logo">
-        <nav>
+        <a href="/" class="brand" aria-label="Marabou's Garden — Akèy">
+            <img src="logo-marabou.jpg" alt="Logo Marabou's Garden">
+            <span class="brand-text">Marabou's Garden<small>Bar &amp; Grill</small></span>
+        </a>
+        <nav aria-label="Navigasyon prensipal">
             <a href="/">Akèy</a>
             <a href="/menu">Menu</a>
             <a href="/ambians">Ambians</a>
-            <a href="/rezèvasyon" class="active">Rezèvasyon</a>
+            <a href="/avis">Avis</a>
+            <a href="/rezervasyon" class="active">Rezèvasyon</a>
+            <a href="/track">Swiv Kòmand</a>
+            <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
         </nav>
     </header>
 
@@ -44,15 +50,38 @@
         </div>
     </div>
 
-        <div class="top-bar">
-        LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
-    </div>
+<div class="promo-strip">LIVREZON DISPONIBL · PASE KÒMAND OU KOUNYE A · TÈL: (509) 1234-5678</div>
 
-    <footer>
-        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><img src="logo-marabou.jpg" alt="" loading="lazy">Marabou's Garden</div>
+                <p style="margin:0;max-width:300px">Bon vibe, bon manje. Burger, gou ak ambians pou chak okazyon. Kòmande an liy epi swiv kòmand ou an dirèk.</p>
+            </div>
+            <div>
+                <h4>Navigasyon</h4>
+                <a href="/">Akèy</a><a href="/menu">Menu</a><a href="/ambians">Ambians</a><a href="/avis">Avis kliyan</a>
+            </div>
+            <div>
+                <h4>Sèvis</h4>
+                <a href="/checkout">Kòmande an liy</a><a href="/track">Swiv kòmand ou</a><a href="/rezervasyon">Rezève yon tab</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="tel:+50912345678">(509) 1234-5678</a>
+                <a href="/rezervasyon">Rezèvasyon</a>
+            </div>
+        </div>
+        <div class="footer-copy">&copy; 2026 Marabou's Garden Bar &amp; Grill. Tout dwa rezève.</div>
     </footer>
 
     <script>
+        (function () {
+            try {
+                var c = JSON.parse(localStorage.getItem('marabouCart')) || [];
+                document.getElementById('cartCount').innerText = c.reduce(function (t, i) { return t + i.quantity; }, 0);
+            } catch (e) {}
+        })();
         document.getElementById('formRezèvasyon').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = this.querySelector('button');

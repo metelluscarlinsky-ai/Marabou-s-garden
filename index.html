@@ -4,19 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akèy - Marabou's Garden</title>
+    <meta name="description" content="Marabou's Garden Bar &amp; Grill — burger, gou ak bon vibe. Kòmande an liy epi swiv kòmand ou an dirèk.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <img src="logo-marabou.jpg" alt="Logo">
-        <nav>
+        <a href="/" class="brand" aria-label="Marabou's Garden — Akèy">
+            <img src="logo-marabou.jpg" alt="Logo Marabou's Garden">
+            <span class="brand-text">Marabou's Garden<small>Bar &amp; Grill</small></span>
+        </a>
+        <nav aria-label="Navigasyon prensipal">
             <a href="/" class="active">Akèy</a>
             <a href="/menu">Menu</a>
             <a href="/ambians">Ambians</a>
             <a href="/avis">Avis</a>
+            <a href="/rezervasyon">Rezèvasyon</a>
+            <a href="/track">Swiv Kòmand</a>
             <a href="/checkout" class="cart-icon-btn">Panye (<span id="cartCount">0</span>)</a>
         </nav>
     </header>
+
+    <div id="toast" class="toast-notification" role="status" aria-live="polite">Ajoute nan panye w.</div>
+    <a href="/checkout" class="cart-bar" id="cartBar" aria-label="Wè panye a"><span id="cartBarText">Wè panye a (0)</span><span id="cartBarTotal">0 HTG</span></a>
 
     <!-- Slider Show -->
     <div class="slider-container">
@@ -50,9 +59,61 @@
         </div>
     </div>
 
-    <!-- Seksyon Poukisa Chwazi Nou (NOUVO DESIGN) -->
+    <div class="hero-badges">
+        <span><b>🛵</b> Livrezon oswa pickup</span>
+        <span><b>🔥</b> Prepare fre chak jou</span>
+        <span><b>📍</b> Swiv kòmand ou an dirèk</span>
+        <span><b>🎟️</b> Kòd kupon MARABOU10 = -10%</span>
+    </div>
+
+    <!-- Plat Popilè -->
+    <section class="section" id="popilè">
+        <span class="eyebrow">Chwazi pi bon an</span>
+        <h2 class="page-title">Plat Pi Popilè Nou Yo</h2>
+        <div class="dish-grid">
+            <div class="menu-item">
+                <span class="ribbon">Pi Popilè</span><img src="produits-1.jpg" alt="Marabou Burger" loading="lazy">
+                <div class="menu-item-info">
+                    <h3>Marabou Burger</h3>
+                    <p>Yon burger fonse, ak fwomaj fonn ak sòs sekrè lakay nou.</p>
+                    <div class="price">1500 HTG</div>
+                    <button class="btn" onclick="addToCart('Marabou Burger', 1500)">Ajoute nan Panye</button>
+                </div>
+            </div>            <div class="menu-item">
+                <img src="produits-2.jpg" alt="Garden Special" loading="lazy">
+                <div class="menu-item-info">
+                    <h3>Garden Special</h3>
+                    <p>Vini dekouvri gou inik sa a ak frit alawonnfrit.</p>
+                    <div class="price">1200 HTG</div>
+                    <button class="btn" onclick="addToCart('Garden Special', 1200)">Ajoute nan Panye</button>
+                </div>
+            </div>            <div class="menu-item">
+                <span class="ribbon">Bon Pri</span><img src="produit-3.jpg" alt="Kombò Grill" loading="lazy">
+                <div class="menu-item-info">
+                    <h3>Kombò Grill</h3>
+                    <p>Burger, frit, ak yon bwason fre pou konplete repa w.</p>
+                    <div class="price">1800 HTG</div>
+                    <button class="btn" onclick="addToCart('Kombò Grill', 1800)">Ajoute nan Panye</button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:44px;"><a href="/menu" class="btn btn-outline">Gade tout meni an</a></div>
+    </section>
+
+    <!-- Kijan sa mache -->
+    <section class="section" style="padding-top:0">
+        <span class="eyebrow">Senp e rapid</span>
+        <h2 class="page-title">Kijan Pou Kòmande</h2>
+        <div class="steps">
+            <div class="step"><h3>Chwazi manje w</h3><p>Navige nan meni an epi ajoute sa w anvi nan panye a.</p></div>
+            <div class="step"><h3>Konfime kòmand lan</h3><p>Ranpli non, telefòn ak adrès ou. Kòd kupon ak livrezon oswa pickup disponib.</p></div>
+            <div class="step"><h3>Swiv li an dirèk</h3><p>Resevwa yon kòd swivi epi gade estati kòmand ou sou paj <a href="/track">Swiv Kòmand</a>.</p></div>
+        </div>
+    </section>
+
     <section class="features-section">
-        <h2 class="page-title" style="margin-bottom: 50px;">Poukisa Chwazi Nou</h2>
+        <span class="eyebrow">Sa ki fè nou diferan</span>
+        <h2 class="page-title">Poukisa Chwazi Nou</h2>
         <div class="features-grid-pro">
             
             <div class="feature-card-pro">
@@ -106,26 +167,80 @@
 
     <!-- Mini Vlog -->
     <section class="vlog-section">
-        <h2 class="page-title" style="margin-bottom: 20px;">Dekouvri Marabou's Garden an Videyo</h2>
+        <h2 class="page-title" >Dekouvri Marabou's Garden an Videyo</h2>
         <p style="color: #bbb; max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem;">Gade yon ti moso nan sa k ap pase lakay nou chak jou. Bon manje, bon moun, bon vibe.</p>
         <div class="video-wrapper">
             <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&controls=1" title="Marabou's Garden Vlog" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
     </section>
 
-    <footer>
-        <div class="top-bar">
-            LIVREZON DISPONIBL - PASE KÒMAND OU KOUNYE A - TÈL: (509) 1234-5678
+    <section class="section">
+        <div class="cta-band">
+            <h2>Grangou? Nou pare.</h2>
+            <p>Kòmande kounye a epi swiv chak etap — soti nan kwizin nan jis lakay ou.</p>
+            <div class="btn-group" style="justify-content:center">
+                <a href="/menu" class="btn">Kòmande kounye a</a>
+                <a href="/rezervasyon" class="btn btn-outline">Rezève yon tab</a>
+            </div>
         </div>
-        <p>&copy; 2026 Marabou's Garden Bar & Grill. Tout dwa rezève.</p>
+        <p style="text-align:center; margin-top:28px;"><a href="/avis" class="btn btn-outline btn-sm">Li avis kliyan nou yo</a></p>
+    </section>
+
+    <div class="promo-strip">LIVREZON DISPONIBL · PASE KÒMAND OU KOUNYE A · TÈL: (509) 1234-5678</div>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><img src="logo-marabou.jpg" alt="" loading="lazy">Marabou's Garden</div>
+                <p style="margin:0;max-width:300px">Bon vibe, bon manje. Burger, gou ak ambians pou chak okazyon. Kòmande an liy epi swiv kòmand ou an dirèk.</p>
+            </div>
+            <div>
+                <h4>Navigasyon</h4>
+                <a href="/">Akèy</a><a href="/menu">Menu</a><a href="/ambians">Ambians</a><a href="/avis">Avis kliyan</a>
+            </div>
+            <div>
+                <h4>Sèvis</h4>
+                <a href="/checkout">Kòmande an liy</a><a href="/track">Swiv kòmand ou</a><a href="/rezervasyon">Rezève yon tab</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="tel:+50912345678">(509) 1234-5678</a>
+                <a href="/rezervasyon">Rezèvasyon</a>
+            </div>
+        </div>
+        <div class="footer-copy">&copy; 2026 Marabou's Garden Bar &amp; Grill. Tout dwa rezève.</div>
     </footer>
 
     <script>
-        function getCart() { return JSON.parse(localStorage.getItem('marabouCart')) || []; }
+        function getCart() { try { return JSON.parse(localStorage.getItem('marabouCart')) || []; } catch (e) { return []; } }
         function updateCartCount() {
             const cart = getCart();
             const count = cart.reduce((total, item) => total + item.quantity, 0);
-            document.getElementById('cartCount').innerText = count;
+            const sum = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+            const el = document.getElementById('cartCount');
+            if (el) el.innerText = count;
+            const bar = document.getElementById('cartBar');
+            if (bar) {
+                bar.classList.toggle('show', count > 0);
+                document.getElementById('cartBarText').innerText = 'Wè panye a (' + count + ')';
+                document.getElementById('cartBarTotal').innerText = sum.toLocaleString() + ' HTG';
+            }
+        }
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        function addToCart(name, price) {
+            let cart = getCart();
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) existingItem.quantity += 1; else cart.push({ name, price, quantity: 1 });
+            localStorage.setItem('marabouCart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(name + ' ajoute nan panye w.');
         }
         updateCartCount();
 
@@ -136,7 +251,7 @@
             currentSlide = (currentSlide + 1) % slides.length;
             slides[currentSlide].classList.add('active');
         }
-        setInterval(nextSlide, 5000);
+        setInterval(nextSlide, 6000);
     </script>
 </body>
 </html>
